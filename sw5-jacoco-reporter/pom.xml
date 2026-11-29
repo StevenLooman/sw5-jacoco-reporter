@@ -2,7 +2,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>nl.ramsolutions</groupId>
   <artifactId>sw5-jacoco-reporter</artifactId>
-  <version>2.2.2-SNAPSHOT</version>
+  <version>3.0.0</version>
 
   <properties>
     <maven.compiler.source>17</maven.compiler.source>
@@ -34,7 +34,7 @@
 
     <sonar.organization>stevenlooman</sonar.organization>
     <sonar.host.url>https://sonarcloud.io</sonar.host.url>
-    <sonar.coverage.exclusions></sonar.coverage.exclusions>
+    <sonar.coverage.exclusions/>
   </properties>
 
   <dependencies>
