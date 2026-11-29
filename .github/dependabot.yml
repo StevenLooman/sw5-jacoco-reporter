@@ -4,11 +4,18 @@ updates:
     directory: "/"
     schedule:
       interval: monthly
+    commit-message:
+      prefix: "ci"
   - package-ecosystem: "maven"
     directory: "/"
     schedule:
       interval: monthly
+    commit-message:
+      prefix: "deps"
+      prefix-development: "build"
   - package-ecosystem: "gitsubmodule"
     directory: "/"
     schedule:
       interval: monthly
+    commit-message:
+      prefix: "build"
