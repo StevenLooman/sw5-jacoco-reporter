@@ -1,5 +1,12 @@
 # Changes
 
+## [3.0.1](https://github.com/StevenLooman/sw5-jacoco-reporter/compare/3.0.0...3.0.1) (2026-11-29)
+
+
+### Bug Fixes
+
+* show errors without a stack trace ([b342b88](https://github.com/StevenLooman/sw5-jacoco-reporter/commit/b342b88b3651cc33efdacd5239dd77c18fee2ad2))
+
 ## [3.0.0](https://github.com/StevenLooman/sw5-jacoco-reporter/compare/2.2.1...3.0.0) (2026-11-29)
 
 
