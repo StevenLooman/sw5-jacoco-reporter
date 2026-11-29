@@ -20,7 +20,7 @@
     <error-prone.version>2.42.0</error-prone.version>
     <nullaway.version>0.14.3</nullaway.version>
     <commons-cli.version>1.11.0</commons-cli.version>
-    <jacoco.version>0.8.15</jacoco.version>
+    <jacoco.version>0.8.16</jacoco.version>
     <asm.version>9.11.1</asm.version>
     <spotbugs.version>4.10.4</spotbugs.version>
     <junit.version>6.1.3</junit.version>
