@@ -158,6 +158,9 @@ public final class Main {
    * @throws ParseException -
    */
   public static void main(String[] args) throws IOException, ParseException {
+    final ErrorHandler errorHandler = new ErrorHandler();
+    Thread.setDefaultUncaughtExceptionHandler(errorHandler);
+
     if (Stream.of(args).anyMatch(OPTION_VERSION_ARG::equals)) {
       VersionInfo.printTo(System.out);
 

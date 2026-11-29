@@ -37,6 +37,10 @@ public final class ExecFilesLoader {
     for (final File executionDataFile : executionDataFiles) {
       try {
         execFileLoader.load(executionDataFile);
+      } catch (final IOException exception) {
+        throw new IOException(
+            "Cannot read execution data from " + executionDataFile + ": " + exception.getMessage(),
+            exception);
       } catch (final IllegalStateException exception) {
         throw new IOException(
             "Incompatible execution data in "
