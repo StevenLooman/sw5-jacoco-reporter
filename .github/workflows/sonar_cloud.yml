@@ -44,9 +44,9 @@ jobs:
       # Only the sw-jar-analyzer module, so the analysis below stays scoped to
       # sw5-jacoco-reporter alone instead of covering the vendored library too.
       - name: Install sw-jar-analyzer submodule dependency
-        run: mvn -B -pl sw-jar-analyzer install -DskipTests
+        run: ./mvnw -B -pl sw-jar-analyzer install -DskipTests
       - name: Build and analyze
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}  # Needed to get PR information, if any
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-        run: mvn -B -f sw5-jacoco-reporter/pom.xml verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.projectKey=StevenLooman_sw5-jacoco-reporter
+        run: ./mvnw -B -f sw5-jacoco-reporter/pom.xml verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.projectKey=StevenLooman_sw5-jacoco-reporter

@@ -43,7 +43,7 @@ jobs:
           java-version: 17
           distribution: 'zulu'
           cache: 'maven'
-      - run: mvn --batch-mode clean package
+      - run: ./mvnw --batch-mode clean package
       - run: gh release upload "$TAG" "sw5-jacoco-reporter/target/sw5-jacoco-reporter-$TAG.jar"
         env:
           GH_TOKEN: ${{ github.token }}

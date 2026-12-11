@@ -1,6 +1,7 @@
 package nl.ramsolutions.sw.magik.jacoco;
 
 import edu.umd.cs.findbugs.annotations.CheckForNull;
+import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import java.io.IOException;
 import java.io.PrintStream;
 import java.nio.file.AccessDeniedException;
@@ -19,6 +20,7 @@ final class ErrorHandler implements Thread.UncaughtExceptionHandler {
       "https://github.com/StevenLooman/sw5-jacoco-reporter/issues";
 
   @Override
+  @SuppressFBWarnings(value = "DM_EXIT", justification = "Ends the command line tool on an error.")
   public void uncaughtException(final Thread thread, final Throwable throwable) {
     ErrorHandler.report(throwable, System.err);
 

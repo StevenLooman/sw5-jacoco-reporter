@@ -36,8 +36,10 @@ public class SmallworldProducts {
   private static List<SmallworldProduct> findProducts(final Path productPath) throws IOException {
     final BiPredicate<Path, BasicFileAttributes> pred =
         (path, attrs) -> {
-          final String filename = path.getFileName().toString();
-          return filename.equalsIgnoreCase(SmallworldProduct.PRODUCT_DEF);
+          // A root path, such as the start path `/`, has no file name.
+          final Path filename = path.getFileName();
+          return filename != null
+              && filename.toString().equalsIgnoreCase(SmallworldProduct.PRODUCT_DEF);
         };
     try (Stream<Path> findStream = Files.find(productPath, Integer.MAX_VALUE, pred)) {
       return findStream

@@ -42,7 +42,7 @@ jobs:
       - name: Test and package
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: mvn --batch-mode --update-snapshots verify test package
+        run: ./mvnw --batch-mode --update-snapshots verify test package
       - run: mkdir staging && cp sw5-jacoco-reporter/target/*.jar staging
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

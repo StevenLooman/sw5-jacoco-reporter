@@ -24,7 +24,7 @@ is no separate install step:
 ```sh
 $ git submodule update --init --recursive
 ...
-$ mvn clean verify
+$ ./mvnw clean verify
 ...
 ```
 
