@@ -5,6 +5,7 @@ import edu.umd.cs.findbugs.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -153,6 +154,13 @@ public class MethodCoverageMerger {
                           ClassNodeHelper.getMethodNode(supplierClassNode, methodName);
                       return Map.entry(methodNode, methodCoverage);
                     }))
-        .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
+        .collect(
+            Collectors.toMap(
+                Map.Entry::getKey,
+                Map.Entry::getValue,
+                (methodCoverage1, methodCoverage2) -> {
+                  throw new IllegalStateException("Duplicate method");
+                },
+                LinkedHashMap::new));
   }
 }
