@@ -19,6 +19,10 @@ import java.util.List;
 import java.util.Map;
 import nl.ramsolutions.sw.magik.jacoco.TestData;
 import org.jacoco.core.analysis.IBundleCoverage;
+import org.jacoco.core.analysis.IClassCoverage;
+import org.jacoco.core.analysis.ICounter;
+import org.jacoco.core.analysis.IPackageCoverage;
+import org.jacoco.core.analysis.ISourceNode;
 import org.jacoco.core.data.ExecutionData;
 import org.jacoco.core.data.ExecutionDataWriter;
 import org.jacoco.core.data.SessionInfo;
@@ -35,12 +39,16 @@ class BaseReportGeneratorTest {
     private IBundleCoverage bundleCoverage;
 
     CapturingReportGenerator(final List<File> executionDataFiles) {
+      this(executionDataFiles, true);
+    }
+
+    CapturingReportGenerator(final List<File> executionDataFiles, final boolean discardExecutable) {
       super(
           TestData.PRODUCT_PATHS,
           Collections.emptyList(),
           executionDataFiles,
           null,
-          true,
+          discardExecutable,
           true,
           "Test");
     }
@@ -121,6 +129,61 @@ class BaseReportGeneratorTest {
                 coveredLines.put(
                     classCoverage.getName(), classCoverage.getLineCounter().getCoveredCount()));
     return coveredLines;
+  }
+
+  /**
+   * Get all source nodes (classes, methods and source files) of the bundle.
+   *
+   * @param bundleCoverage Bundle coverage.
+   * @return All source nodes.
+   */
+  private static List<ISourceNode> sourceNodes(final IBundleCoverage bundleCoverage) {
+    final List<ISourceNode> sourceNodes = new ArrayList<>();
+    for (final IPackageCoverage packageCoverage : bundleCoverage.getPackages()) {
+      sourceNodes.addAll(packageCoverage.getSourceFiles());
+      for (final IClassCoverage classCoverage : packageCoverage.getClasses()) {
+        sourceNodes.add(classCoverage);
+        sourceNodes.addAll(classCoverage.getMethods());
+      }
+    }
+    return sourceNodes;
+  }
+
+  /**
+   * Assert that no source node has line 0, the line number the Magik compiler emits for generated
+   * code. Line numbers are 1-based, reports cannot (or must not) refer to line 0.
+   *
+   * @param bundleCoverage Bundle coverage.
+   */
+  private static void assertNoLineZero(final IBundleCoverage bundleCoverage) {
+    final List<ISourceNode> sourceNodes = BaseReportGeneratorTest.sourceNodes(bundleCoverage);
+    assertThat(sourceNodes)
+        .isNotEmpty()
+        .allSatisfy(
+            sourceNode -> {
+              assertThat(sourceNode.getLine(0).getStatus())
+                  .as("status of line 0 of %s", sourceNode.getName())
+                  .isEqualTo(ICounter.EMPTY);
+              assertThat(sourceNode.getFirstLine())
+                  .as("first line of %s", sourceNode.getName())
+                  .isNotZero();
+            });
+  }
+
+  @Test
+  void testNoLineZeroWhenDiscardingExecutable() throws IOException {
+    final IBundleCoverage bundleCoverage =
+        new CapturingReportGenerator(List.of(TestData.JACOCO_EXEC_FILE), true).getBundleCoverage();
+
+    BaseReportGeneratorTest.assertNoLineZero(bundleCoverage);
+  }
+
+  @Test
+  void testNoLineZeroWhenKeepingExecutable() throws IOException {
+    final IBundleCoverage bundleCoverage =
+        new CapturingReportGenerator(List.of(TestData.JACOCO_EXEC_FILE), false).getBundleCoverage();
+
+    BaseReportGeneratorTest.assertNoLineZero(bundleCoverage);
   }
 
   private static int totalCoveredLines(final IBundleCoverage bundleCoverage) {

@@ -2,8 +2,11 @@ package nl.ramsolutions.sw.magik.jacoco;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import nl.ramsolutions.sw.magik.jaranalyzer.SwJarAnalyzerAnalyzer;
 import nl.ramsolutions.sw.magik.jaranalyzer.SwJarAnalyzerReader;
 import org.jacoco.core.analysis.Analyzer;
@@ -79,5 +82,23 @@ public final class TestData {
     final File libsDirectory = new File(TestData.PRODUCT_PATH.toFile(), "libs");
     analyzer.analyzeAll(libsDirectory);
     return coverageBuilder.getBundle("Title");
+  }
+
+  /**
+   * Get all (integer) values of an attribute of an element in a XML report file.
+   *
+   * @param xmlFile XML report file.
+   * @param elementName Name of the element, such as {@code line}.
+   * @param attributeName Name of the (integer valued) attribute, such as {@code nr}.
+   * @return Values of the attribute, in document order.
+   * @throws IOException -
+   */
+  public static List<Integer> getIntAttributeValues(
+      final File xmlFile, final String elementName, final String attributeName) throws IOException {
+    final String xml = Files.readString(xmlFile.toPath());
+    final Pattern pattern =
+        Pattern.compile("<" + elementName + "\\s[^>]*\\b" + attributeName + "=\"(-?\\d+)\"");
+    final Matcher matcher = pattern.matcher(xml);
+    return matcher.results().map(result -> Integer.parseInt(result.group(1))).toList();
   }
 }

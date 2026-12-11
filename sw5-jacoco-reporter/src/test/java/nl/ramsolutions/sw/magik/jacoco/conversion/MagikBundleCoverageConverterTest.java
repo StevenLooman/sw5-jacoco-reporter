@@ -8,6 +8,7 @@ import nl.ramsolutions.sw.magik.jacoco.TestData;
 import nl.ramsolutions.sw.magik.jaranalyzer.SwJarAnalyzerAnalyzer;
 import org.jacoco.core.analysis.IBundleCoverage;
 import org.jacoco.core.analysis.IClassCoverage;
+import org.jacoco.core.analysis.ICounter;
 import org.jacoco.core.analysis.IMethodCoverage;
 import org.jacoco.core.analysis.IPackageCoverage;
 import org.junit.jupiter.api.Test;
@@ -50,6 +51,27 @@ class MagikBundleCoverageConverterTest {
     final IMethodCoverage methodCoverage0 = methodCoverages.get(0);
     assertThat(methodCoverage0).isNotNull();
     assertThat(methodCoverage0.getName()).isEqualTo("char16_vector__method1");
+  }
+
+  /**
+   * The Magik compiler emits {@code LineNumberTable} entries with line 0, which JaCoCo (with ASM
+   * after 9.4) attributes to line 0. The line 0 regression tests for the reports (issue #168)
+   * depend on this fixture property, see {@link LineZeroFilter}.
+   */
+  @Test
+  void testFixtureHasCoverageOnLineZero() throws IOException {
+    final IBundleCoverage bundleCoverage = TestData.getBundleCoverage();
+
+    final IClassCoverage subsidiaryClassCoverage0 =
+        bundleCoverage.getPackages().stream()
+            .flatMap(packageCoverage -> packageCoverage.getClasses().stream())
+            .filter(
+                classCoverage ->
+                    classCoverage.getName().equals(TestData.SUBSIDIARY_CLASS_CHAR16_VECTOR))
+            .findAny()
+            .orElseThrow();
+    assertThat(subsidiaryClassCoverage0.getFirstLine()).isZero();
+    assertThat(subsidiaryClassCoverage0.getLine(0).getStatus()).isNotEqualTo(ICounter.EMPTY);
   }
 
   @Test

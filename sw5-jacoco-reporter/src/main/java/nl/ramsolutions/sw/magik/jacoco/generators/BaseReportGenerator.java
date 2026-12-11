@@ -10,6 +10,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 import nl.ramsolutions.sw.magik.jacoco.VersionInfo;
+import nl.ramsolutions.sw.magik.jacoco.conversion.LineZeroFilter;
 import nl.ramsolutions.sw.magik.jacoco.conversion.MagikBundleCoverageConverter;
 import nl.ramsolutions.sw.magik.jacoco.helpers.ExecFilesLoader;
 import nl.ramsolutions.sw.magik.jacoco.helpers.SmallworldProducts;
@@ -195,7 +196,9 @@ public abstract class BaseReportGenerator {
     // Analyze classes (JaCoCo).
     final CoverageBuilder coverageBuilder = new CoverageBuilder();
     final ExecutionDataStore dataStore = this.execFileLoader.getExecutionDataStore();
-    final Analyzer analyzer = new Analyzer(dataStore, coverageBuilder);
+    // The Magik compiler emits line 0 for some instructions, which is not a valid line number.
+    final LineZeroFilter lineZeroFilter = new LineZeroFilter(coverageBuilder);
+    final Analyzer analyzer = new Analyzer(dataStore, lineZeroFilter);
     for (final Path productPath : this.productPaths) {
       final File libsDirectory = productPath.resolve(LIBS_DIR).toFile();
       analyzer.analyzeAll(libsDirectory);
