@@ -3,12 +3,17 @@ package nl.ramsolutions.sw.magik.jacoco.conversion;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import java.io.IOException;
+import java.util.Collection;
 import java.util.List;
 import nl.ramsolutions.sw.magik.jacoco.TestData;
 import nl.ramsolutions.sw.magik.jaranalyzer.SwJarAnalyzerAnalyzer;
+import org.jacoco.core.analysis.CoverageNodeImpl;
 import org.jacoco.core.analysis.IBundleCoverage;
 import org.jacoco.core.analysis.IClassCoverage;
 import org.jacoco.core.analysis.ICounter;
+import org.jacoco.core.analysis.ICoverageNode;
+import org.jacoco.core.analysis.ICoverageNode.CounterEntity;
+import org.jacoco.core.analysis.ICoverageNode.ElementType;
 import org.jacoco.core.analysis.IMethodCoverage;
 import org.jacoco.core.analysis.IPackageCoverage;
 import org.junit.jupiter.api.Test;
@@ -125,5 +130,35 @@ class MagikBundleCoverageConverterTest {
     final IBundleCoverage bundleCoverage = converter.convert();
     final IPackageCoverage packageCoverage0 = List.copyOf(bundleCoverage.getPackages()).get(0);
     assertThat(packageCoverage0.getClasses()).hasSize(3); // 3 classes, classes are merged.
+  }
+
+  /** Assert the counters, except lines (classes can share lines), equal the sum of the children. */
+  private static void assertCountersAreSum(
+      final ICoverageNode node, final Collection<? extends ICoverageNode> children) {
+    final CoverageNodeImpl sum = new CoverageNodeImpl(ElementType.GROUP, "sum");
+    sum.increment(children);
+    for (final CounterEntity counterEntity : CounterEntity.values()) {
+      if (counterEntity != CounterEntity.LINE) {
+        assertThat(node.getCounter(counterEntity))
+            .as("%s counter of %s", counterEntity, node.getName())
+            .isEqualTo(sum.getCounter(counterEntity));
+      }
+    }
+  }
+
+  @Test
+  void testCountersAreSumOfRemainingClasses() throws IOException {
+    final SwJarAnalyzerAnalyzer libAnalyzer = TestData.getLibAnalyzer();
+    final IBundleCoverage bundleCoverageOrig = TestData.getBundleCoverage();
+    final MagikBundleCoverageConverter converter =
+        new MagikBundleCoverageConverter(libAnalyzer, bundleCoverageOrig, true, true);
+
+    final IBundleCoverage bundleCoverage = converter.convert();
+
+    assertCountersAreSum(bundleCoverage, bundleCoverage.getPackages());
+    bundleCoverage
+        .getPackages()
+        .forEach(
+            packageCoverage -> assertCountersAreSum(packageCoverage, packageCoverage.getClasses()));
   }
 }

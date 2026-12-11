@@ -16,8 +16,6 @@ import nl.ramsolutions.sw.magik.jaranalyzer.SwJarAnalyzerCodeDefinition;
 import nl.ramsolutions.sw.magik.jaranalyzer.helpers.ClassNodeHelper;
 import org.jacoco.core.analysis.IBundleCoverage;
 import org.jacoco.core.analysis.IClassCoverage;
-import org.jacoco.core.analysis.ICounter;
-import org.jacoco.core.analysis.ILine;
 import org.jacoco.core.analysis.IMethodCoverage;
 import org.jacoco.core.analysis.IPackageCoverage;
 import org.jacoco.core.analysis.ISourceFileCoverage;
@@ -78,11 +76,7 @@ public class MagikBundleCoverageConverter {
             .map(this::convert)
             .filter(Objects::nonNull)
             .collect(Collectors.toList());
-    final BundleCoverageImpl newBundleCoverage = new BundleCoverageImpl(name, newPackages);
-
-    newBundleCoverage.increment(newPackages);
-
-    return newBundleCoverage;
+    return new BundleCoverageImpl(name, newPackages);
   }
 
   private IPackageCoverage convert(final IPackageCoverage packageCoverage) {
@@ -105,12 +99,7 @@ public class MagikBundleCoverageConverter {
         packageCoverage.getSourceFiles().stream()
             .map(sourceFileCoverage -> this.convert(sourceFileCoverage, newClassCoverages))
             .collect(Collectors.toList());
-    final PackageCoverageImpl newPackageCoverage =
-        new PackageCoverageImpl(name, newClassCoverages, newSourceFileCoverages);
-
-    newPackageCoverage.increment(classCoverages);
-
-    return newPackageCoverage;
+    return new PackageCoverageImpl(name, newClassCoverages, newSourceFileCoverages);
   }
 
   @CheckForNull
@@ -226,28 +215,11 @@ public class MagikBundleCoverageConverter {
       return newSourceFileCoverage;
     }
 
-    // Find newly created ClassCoverage for this file.
-    final IClassCoverage relatedClassCoverage =
-        classCoverages.stream()
-            .filter(classCoverage -> classCoverage.getSourceFileName().equals(name))
-            .findAny()
-            .orElse(null);
-    if (relatedClassCoverage == null) {
-      // No lines to add.
-      return newSourceFileCoverage;
-    }
-
-    // Only copy lines which are not (indirectly) in the primary ClassCoverage.
-    for (int nr = sourceFileCoverage.getFirstLine(); nr < sourceFileCoverage.getLastLine(); ++nr) {
-      final ILine classCoverageLine = relatedClassCoverage.getLine(nr);
-      if (classCoverageLine == null) {
-        continue;
-      }
-
-      final ICounter branchCounter = classCoverageLine.getBranchCounter();
-      final ICounter instructionCounter = classCoverageLine.getInstructionCounter();
-      newSourceFileCoverage.increment(instructionCounter, branchCounter, nr);
-    }
+    // Like JaCoCo does, sum the (converted) classes of this file. The executable parts are no
+    // longer part of these classes.
+    classCoverages.stream()
+        .filter(classCoverage -> name.equals(classCoverage.getSourceFileName()))
+        .forEach(newSourceFileCoverage::increment);
 
     return newSourceFileCoverage;
   }
