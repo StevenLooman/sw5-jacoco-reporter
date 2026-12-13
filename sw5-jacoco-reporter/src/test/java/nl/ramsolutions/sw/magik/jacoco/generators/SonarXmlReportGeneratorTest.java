@@ -89,7 +89,7 @@ class SonarXmlReportGeneratorTest {
 
     // Of the 19 instructions of the loop body on line 7 of char16_vector.magik, 9 are on line 0.
     final String xml = Files.readString(outputFile.toPath());
-    assertThat(xml.substring(xml.indexOf("source/char16_vector.magik\"")))
+    assertThat(xml.substring(xml.indexOf("char16_vector.magik\"")))
         .contains("<lineToCover lineNumber=\"7\" covered=\"false\" instructionsToCover=\"19\"");
   }
 
@@ -99,7 +99,7 @@ class SonarXmlReportGeneratorTest {
 
     // The jump of `_if prefix _is _unset`, on line 4 of unset.magik, is on line 0.
     final String xml = Files.readString(outputFile.toPath());
-    assertThat(xml.substring(xml.indexOf("source/unset.magik\"")))
+    assertThat(xml.substring(xml.indexOf("unset.magik\"")))
         .contains(
             "<lineToCover lineNumber=\"4\" covered=\"true\" instructionsToCover=\"2\""
                 + " branchesToCover=\"2\" coveredBranches=\"1\"/>");
@@ -108,7 +108,7 @@ class SonarXmlReportGeneratorTest {
   private static Set<Integer> getLines(
       final File outputFile, final String sourceName, final boolean covered) throws IOException {
     final String xml = Files.readString(outputFile.toPath());
-    final String fileStart = "source/" + sourceName + "\">";
+    final String fileStart = sourceName + "\">";
     final String fileXml = xml.substring(xml.indexOf(fileStart) + fileStart.length());
     final Matcher matcher =
         Pattern.compile("lineNumber=\"(\\d+)\" covered=\"" + covered + "\"")
