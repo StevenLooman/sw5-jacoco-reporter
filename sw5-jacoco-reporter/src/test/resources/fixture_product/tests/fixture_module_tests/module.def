@@ -5,7 +5,6 @@ description
 end
 
 requires
-	fixture_module
 	munit_base
 end
 

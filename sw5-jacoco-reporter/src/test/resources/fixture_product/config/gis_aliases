@@ -1,0 +1,11 @@
+build:
+	title               = Fixture product build session
+	session             = fixture_product:build
+	product             = fixture_product
+	FIXTURE_PRODUCT_DIR = %SW_WHICH_GIS_ALIAS_PARENT_DIR%
+
+test:
+	title               = Fixture product test session
+	session             = fixture_product:test
+	product             = fixture_product
+	FIXTURE_PRODUCT_DIR = %SW_WHICH_GIS_ALIAS_PARENT_DIR%

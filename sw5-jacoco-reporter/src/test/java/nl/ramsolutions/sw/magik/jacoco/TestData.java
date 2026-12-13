@@ -27,15 +27,15 @@ public final class TestData {
       "magik/fixture_product/fixture_module/does_not_exist_99";
 
   public static final String PRIMARY_CLASS_CHAR16_VECTOR =
-      "magik/fixture_product/fixture_module/char16_vector_77";
-  public static final String PRIMARY_CLASS_MIXED = "magik/fixture_product/fixture_module/mixed_101";
+      "magik/fixture_product/fixture_module/char16_vector_36";
+  public static final String PRIMARY_CLASS_MIXED = "magik/fixture_product/fixture_module/mixed_60";
   public static final String PRIMARY_CLASS_PRIMARY =
-      "magik/fixture_product/fixture_module/primary_105";
+      "magik/fixture_product/fixture_module/primary_64";
 
   public static final String SUBSIDIARY_CLASS_CHAR16_VECTOR =
-      "magik/fixture_product/fixture_module/char16_vector_78";
+      "magik/fixture_product/fixture_module/char16_vector_37";
   public static final String SUBSIDIARY_CLASS_MIXED =
-      "magik/fixture_product/fixture_module/mixed_102";
+      "magik/fixture_product/fixture_module/mixed_61";
 
   public static final Path PATH_CHAR16_VECTOR =
       Path.of("modules/fixture_module/source/char16_vector.magik");

@@ -1,0 +1,9 @@
+fixture_product_config config_product
+
+title
+	Config product for the sw5-jacoco-reporter fixture product
+end
+
+description
+	Config product for the sw5-jacoco-reporter fixture product.
+end

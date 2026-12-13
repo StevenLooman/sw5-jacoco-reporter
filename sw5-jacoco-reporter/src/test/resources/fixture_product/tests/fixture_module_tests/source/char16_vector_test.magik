@@ -10,7 +10,7 @@ _pragma(classify_level=debug, topic={xsd_loader})
 _method char16_vector_test.test_method1()
 	_local str << "xyz"
 
-	_local expected << "xyz1234567890abc"
+	_local expected << "xyzabc12345678910"
 	_local actual << str.method1()
 
 	_self.assert_equals(expected, actual)

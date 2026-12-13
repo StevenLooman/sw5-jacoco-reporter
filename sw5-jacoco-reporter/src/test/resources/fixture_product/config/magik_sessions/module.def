@@ -1,0 +1,5 @@
+fixture_product_magik_sessions 1
+
+description
+	Magik sessions for the sw5-jacoco-reporter fixture product.
+end

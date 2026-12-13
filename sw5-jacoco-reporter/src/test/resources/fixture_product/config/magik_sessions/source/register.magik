@@ -1,0 +1,61 @@
+_package user
+
+_block
+	_local build <<
+		_proc @build()
+			_local success? << _false
+			_protect
+				# Modules which already have a jar in libs/ are not compiled again.
+				_local product << smallworld_product.product(:fixture_product)
+				product.compile_all_modules()
+				success? << _true
+			_protection
+				sw:system.quit(success?)
+			_endprotect
+		_endproc
+
+	sw:magik_session.register_new(
+		"build",
+		:parent_session, "sw_core:base",
+		:startup_proc, build,
+		:startup_options, sw:property_list.new_with(
+			:authorisation, :none,
+			:interactive?, _false))
+_endblock
+$
+
+_block
+	_local run_tests <<
+		_proc @run_tests()
+			_local success? << _false
+			_protect
+				# MUnit is not loaded yet when this file is loaded.
+				_local runner << get_global_value(:|sw:test_runner|).new(!output!)
+				_local test_module << sw_module_manager.module(:fixture_module_tests)
+				_local all_successful? << _true
+				_for test_case _over test_module.test_cases()
+				_loop
+					runner.run_in_foreground(test_case)
+					all_successful? _and<< runner.test_result.was_successful?()
+				_endloop
+				success? << all_successful?
+			_protection
+				sw:system.quit(success?)
+			_endprotect
+		_endproc
+
+	sw:magik_session.register_new(
+		"test",
+		:parent_session, "sw_core:base",
+		:add_products, {
+			:munit
+		},
+		:load_modules, {
+			:fixture_module_tests
+		},
+		:startup_proc, run_tests,
+		:startup_options, sw:property_list.new_with(
+			:authorisation, :none,
+			:interactive?, _false))
+_endblock
+$
