@@ -190,6 +190,25 @@ JaCoCo inserts probes into the code, and regards code as executed when the next 
 Raising an error condition leaves the method before that probe is reached.
 See "Source code lines with exceptions show no coverage. Why?" in the [JaCoCo FAQ](https://www.jacoco.org/jacoco/trunk/doc/faq.html).
 
+For the same reason, the `_for` line of a loop is reported as missed if the loop is always left by a `_return`.
+
+### `_if` without `_else` used as a value can be reported as covered
+
+When an `_if` without an `_else` is used as a value, the last line of its `_then` block is reported as covered if the condition is false, even if that line was never run:
+
+```magik
+_method stock_order.remark()
+    _local remark << _if .quantity > 100
+        _then
+            >> "Large order"  # Reported as covered.
+        _endif
+    _return remark
+_endmethod
+```
+
+The Magik compiler adds code which returns `_unset` if the condition is false, and gives it the line number of that last line.
+The branches of the `_if` line are reported correctly: if the condition was never true, 1 of 2 branches is covered.
+
 ## Releasing
 
 Releases are made by [release-please](https://github.com/googleapis/release-please), from the commit messages on `develop`.

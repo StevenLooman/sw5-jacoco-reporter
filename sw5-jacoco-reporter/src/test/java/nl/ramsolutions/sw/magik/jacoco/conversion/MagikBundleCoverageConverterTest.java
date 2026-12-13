@@ -31,7 +31,7 @@ class MagikBundleCoverageConverterTest {
     final IPackageCoverage packageCoverage0 = List.copyOf(bundleCoverage.getPackages()).get(0);
     assertThat(packageCoverage0).isNotNull();
     assertThat(packageCoverage0.getName()).isEqualTo("magik/fixture_product/fixture_module");
-    assertThat(packageCoverage0.getClasses()).hasSize(5); // 3 primary, 2 subsidiary.
+    assertThat(packageCoverage0.getClasses()).hasSize(11); // 6 primary, 5 subsidiary.
 
     final IClassCoverage primaryClassCoverage0 =
         packageCoverage0.getClasses().stream()
@@ -61,7 +61,7 @@ class MagikBundleCoverageConverterTest {
   /**
    * The Magik compiler emits {@code LineNumberTable} entries with line 0, which JaCoCo (with ASM
    * after 9.4) attributes to line 0. The line 0 regression tests for the reports (issue #168)
-   * depend on this fixture property, see {@link LineZeroFilter}.
+   * depend on this fixture property, see {@link MagikAnalyzer}.
    */
   @Test
   void testFixtureHasCoverageOnLineZero() throws IOException {
@@ -90,7 +90,7 @@ class MagikBundleCoverageConverterTest {
 
     final IPackageCoverage packageCoverage0 = List.copyOf(bundleCoverage.getPackages()).get(0);
     assertThat(packageCoverage0.getClasses())
-        .hasSize(3); // Subsidiary are merged into primary: 5 --> 3.
+        .hasSize(6); // Subsidiary are merged into primary: 11 --> 6.
 
     final IClassCoverage classCoverage0 =
         packageCoverage0.getClasses().stream()
@@ -125,11 +125,11 @@ class MagikBundleCoverageConverterTest {
 
     final IPackageCoverage packageCoverageOrig0 =
         List.copyOf(bundleCoverageOrig.getPackages()).get(0);
-    assertThat(packageCoverageOrig0.getClasses()).hasSize(5); // 4 classes.
+    assertThat(packageCoverageOrig0.getClasses()).hasSize(11); // 6 primary, 5 subsidiary.
 
     final IBundleCoverage bundleCoverage = converter.convert();
     final IPackageCoverage packageCoverage0 = List.copyOf(bundleCoverage.getPackages()).get(0);
-    assertThat(packageCoverage0.getClasses()).hasSize(3); // 3 classes, classes are merged.
+    assertThat(packageCoverage0.getClasses()).hasSize(6); // 6 classes, classes are merged.
   }
 
   /** Assert the counters, except lines (classes can share lines), equal the sum of the children. */

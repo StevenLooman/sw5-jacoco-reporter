@@ -1,0 +1,48 @@
+_package sw
+
+_method integer.count_digits()
+	_local rest << _self
+	_local count << 1
+	_while rest >= 10
+	_loop
+		rest << rest _div 10
+		count +<< 1
+		_if count > 100
+		_then
+			_leave
+		_endif
+	_endloop
+	_return count
+_endmethod
+$
+
+_method integer.next_multiple_of(number)
+	_local result << _self
+	_loop
+		_if result _mod number = 0
+		_then
+			_return result
+		_endif
+		_if number > 0
+		_then
+			result +<< 1
+		_else
+			result -<< 1
+		_endif
+	_endloop
+_endmethod
+$
+
+_method integer.smallest_divisor()
+	_local last << _unset
+	_for i _over 2.upto(_self)
+	_loop
+		_if _self _mod i = 0
+		_then
+			_return i
+		_endif
+		last << i
+	_endloop
+	_return last
+_endmethod
+$

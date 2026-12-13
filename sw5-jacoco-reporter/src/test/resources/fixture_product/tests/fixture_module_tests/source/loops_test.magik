@@ -1,0 +1,28 @@
+_package sw
+
+def_slotted_exemplar(
+	:loops_test,
+	{},
+	{:test_case})
+$
+
+_pragma(classify_level=debug)
+_method loops_test.test_count_digits()
+	# Never reaches the _leave at the end of the loop.
+	_self.assert_equals(3, 123.count_digits())
+_endmethod
+$
+
+_pragma(classify_level=debug)
+_method loops_test.test_next_multiple_of()
+	# Never reaches the _else at the end of the loop.
+	_self.assert_equals(12, 10.next_multiple_of(4))
+_endmethod
+$
+
+_pragma(classify_level=debug)
+_method loops_test.test_smallest_divisor()
+	# Leaves the loop at once, never reaching the end of the loop.
+	_self.assert_equals(2, 4.smallest_divisor())
+_endmethod
+$

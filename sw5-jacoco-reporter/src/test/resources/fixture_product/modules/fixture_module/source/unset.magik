@@ -1,0 +1,10 @@
+_package sw
+
+_method char16_vector.with_prefix(prefix)
+	_if prefix _is _unset
+	_then
+		_return _self
+	_endif
+	_return prefix + _self
+_endmethod
+$

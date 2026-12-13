@@ -24,9 +24,9 @@ class MethodCoverageMergerTest {
 
     final IBundleCoverage bundleCoverage = converter.convert();
 
-    // Primary classes, with subsidiary merged into them: char16_vector, mixed, primary.
+    // Primary classes, with subsidiary merged into them.
     final IPackageCoverage packageCoverage0 = List.copyOf(bundleCoverage.getPackages()).get(0);
-    assertThat(packageCoverage0.getClasses()).hasSize(3);
+    assertThat(packageCoverage0.getClasses()).hasSize(6);
 
     final IClassCoverage classCoverage0 =
         packageCoverage0.getClasses().stream()

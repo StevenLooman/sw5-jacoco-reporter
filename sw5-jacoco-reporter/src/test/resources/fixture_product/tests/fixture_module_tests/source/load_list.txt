@@ -1,2 +1,5 @@
 char16_vector_test
 other_test
+unset_test
+loops_test
+dynamic_test

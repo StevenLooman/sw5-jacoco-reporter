@@ -1,0 +1,11 @@
+_package sw
+
+_method integer.checked_print_length()
+	_dynamic !print_length! << _self
+	_if _self < 0
+	_then
+		condition.raise(:error, :string, "Negative length")
+	_endif
+	_return !print_length!
+_endmethod
+$

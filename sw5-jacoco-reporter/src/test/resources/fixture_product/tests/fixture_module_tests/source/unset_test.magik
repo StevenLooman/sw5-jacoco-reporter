@@ -1,0 +1,17 @@
+_package sw
+
+def_slotted_exemplar(
+	:unset_test,
+	{},
+	{:test_case})
+$
+
+_pragma(classify_level=debug)
+_method unset_test.test_with_prefix()
+	# Only test with a prefix, to have a partly covered branch.
+	_local expected << "abcxyz"
+	_local actual << "xyz".with_prefix("abc")
+
+	_self.assert_equals(expected, actual)
+_endmethod
+$
