@@ -132,6 +132,9 @@ Options:
 - `--discard-executable`
   - Discard executable classes, i.e., the class which does not hold any Magik methods.
 
+Only one of `--html`, `--jacoco-xml`, `--sonar-xml` and `--cobertura-xml` can be given at a time.
+Run the tool once for each report.
+
 To generate a HTML report:
 
 ```sh

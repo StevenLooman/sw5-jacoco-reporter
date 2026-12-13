@@ -12,11 +12,13 @@ import nl.ramsolutions.sw.magik.jacoco.generators.HtmlReportGenerator;
 import nl.ramsolutions.sw.magik.jacoco.generators.JacocoXmlReportGenerator;
 import nl.ramsolutions.sw.magik.jacoco.generators.SonarXmlReportGenerator;
 import nl.ramsolutions.sw.magik.jacoco.helpers.ExecFilesLoader;
+import org.apache.commons.cli.AlreadySelectedException;
 import org.apache.commons.cli.CommandLine;
 import org.apache.commons.cli.CommandLineParser;
 import org.apache.commons.cli.DefaultParser;
 import org.apache.commons.cli.HelpFormatter;
 import org.apache.commons.cli.Option;
+import org.apache.commons.cli.OptionGroup;
 import org.apache.commons.cli.Options;
 import org.apache.commons.cli.ParseException;
 import org.apache.commons.cli.PatternOptionBuilder;
@@ -97,7 +99,10 @@ public final class Main {
           .type(PatternOptionBuilder.STRING_VALUE)
           .build();
 
-  /** Options selecting a report to generate. Without any of these, there is nothing to do. */
+  /**
+   * Options selecting a report to generate, of which only one can be given. Without any of these,
+   * there is nothing to do.
+   */
   private static final List<Option> OUTPUT_OPTIONS =
       List.of(OPTION_HTML, OPTION_JACOCO_XML, OPTION_SONAR_XML, OPTION_COBERTURA_XML);
 
@@ -110,10 +115,9 @@ public final class Main {
     OPTIONS.addOption(OPTION_JACOCO_FILE);
     OPTIONS.addOption(OPTION_DISCARD_EXECUTABLE);
     OPTIONS.addOption(OPTION_DISCARD_NON_MAGIK);
-    OPTIONS.addOption(OPTION_HTML);
-    OPTIONS.addOption(OPTION_JACOCO_XML);
-    OPTIONS.addOption(OPTION_SONAR_XML);
-    OPTIONS.addOption(OPTION_COBERTURA_XML);
+    final OptionGroup outputGroup = new OptionGroup();
+    OUTPUT_OPTIONS.forEach(outputGroup::addOption);
+    OPTIONS.addOptionGroup(outputGroup);
     OPTIONS.addOption(OPTION_BUNDLE_NAME);
   }
 
@@ -125,7 +129,7 @@ public final class Main {
    * @param args Arguments from/via OS.
    * @return Parsed {@code CommandLine} object.
    */
-  private static CommandLine parseCommandline(final String[] args) throws ParseException {
+  static CommandLine parseCommandline(final String[] args) throws ParseException {
     final CommandLineParser parser = new DefaultParser();
     return parser.parse(Main.OPTIONS, args);
   }
@@ -171,6 +175,12 @@ public final class Main {
     final CommandLine commandLine;
     try {
       commandLine = Main.parseCommandline(args);
+    } catch (AlreadySelectedException exception) {
+      System.err.println(
+          "Error: only one report can be generated at a time. " + exception.getMessage());
+
+      System.exit(-1);
+      return;
     } catch (ParseException exception) {
       Main.printHelp();
 
