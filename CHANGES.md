@@ -1,5 +1,17 @@
 # Changes
 
+## [3.0.1](https://github.com/StevenLooman/sw5-jacoco-reporter/compare/3.0.0...3.0.1) (2026-12-13)
+
+
+### Bug Fixes
+
+* attribute instructions on line 0 to the right line ([6ec5b91](https://github.com/StevenLooman/sw5-jacoco-reporter/commit/6ec5b9164caba71a6a02cc5c736edc9ffe27de16))
+* count package and report totals only once ([2162182](https://github.com/StevenLooman/sw5-jacoco-reporter/commit/216218292995d8af28e05b6c57da0e080d188058))
+* keep the order of methods in reports stable ([41db4d2](https://github.com/StevenLooman/sw5-jacoco-reporter/commit/41db4d28fff0d7b238c25cd9a7bd2a81a3364ba4))
+* omit line 0 from all coverage reports ([4fcdd48](https://github.com/StevenLooman/sw5-jacoco-reporter/commit/4fcdd48b8ebab7cab34711575d2b22d22b104cb5)), closes [#168](https://github.com/StevenLooman/sw5-jacoco-reporter/issues/168)
+* reject multiple report options ([84655da](https://github.com/StevenLooman/sw5-jacoco-reporter/commit/84655da5c1bbb9ab3639acc45d12a91d96810c6f))
+* show errors without a stack trace ([b342b88](https://github.com/StevenLooman/sw5-jacoco-reporter/commit/b342b88b3651cc33efdacd5239dd77c18fee2ad2))
+
 ## [3.0.0](https://github.com/StevenLooman/sw5-jacoco-reporter/compare/2.2.1...3.0.0) (2026-11-29)
 
 
